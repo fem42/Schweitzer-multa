@@ -307,6 +307,7 @@
   let stones = [];
   let inBasket = 0;
   let lastStoneTries = 0;
+  let secondCowTeased = false;
   let drag = null;
 
   // Decorative flowers
@@ -363,15 +364,19 @@
     updateStatus();
   }
 
-  function escape(stone) {
-    // The last cow runs away when touched
-    lastStoneTries++;
+  function jumpAway(stone) {
     const cur = { x: stone.offsetLeft, y: stone.offsetTop };
     const p = meadowSpot(cur);
     stone.classList.add('jump');
     stone.style.left = p.x + 'px';
     stone.style.top = p.y + 'px';
     setTimeout(() => stone.classList.remove('jump'), 200);
+  }
+
+  function escape(stone) {
+    // The last cow runs away when touched
+    lastStoneTries++;
+    jumpAway(stone);
     if (lastStoneTries >= MAX_TRIES) {
       setTimeout(() => overlay.classList.add('show'), 450);
     }
@@ -383,6 +388,13 @@
     e.preventDefault();
 
     if (isLast(stone)) { escape(stone); return; }
+
+    // The second cow escapes once, then lets itself be caught
+    if (inBasket === 1 && !secondCowTeased) {
+      secondCowTeased = true;
+      jumpAway(stone);
+      return;
+    }
 
     const g = game.getBoundingClientRect();
     drag = {
@@ -422,6 +434,7 @@
     stones = [];
     inBasket = 0;
     lastStoneTries = 0;
+    secondCowTeased = false;
     overlay.classList.remove('show');
 
     const placed = [];
