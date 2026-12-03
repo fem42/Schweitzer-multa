@@ -205,9 +205,15 @@
     display: flex; justify-content: center; gap: 12px;
   }
   .popup .band svg { width: 40px; height: 40px; border-radius: 5px; box-shadow: 0 0 0 2px #fff; }
-  .popup .emoji { font-size: 3rem; margin-top: 14px; }
-  .popup p { font-size: 1.25rem; margin: 8px 24px 20px; line-height: 1.4; font-weight: 600; }
-  .popup strong { color: var(--red); font-family: "Fredoka", sans-serif; font-size: 1.5rem; }
+  .popup .decision {
+    margin: 18px 24px 4px;
+    font-family: "Fredoka", sans-serif; font-weight: 600;
+    font-size: 1.2rem; letter-spacing: .3px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+  }
+  .popup p { font-size: 1.02rem; margin: 12px 24px 20px; line-height: 1.5; text-align: left; }
+  .popup strong { color: var(--red); font-family: "Fredoka", sans-serif; font-size: 1.15rem; white-space: nowrap; }
   .popup button {
     border: 0; border-radius: 999px;
     background: var(--red); color: #fff;
@@ -289,8 +295,8 @@
   <div id="overlay">
     <div class="popup">
       <div class="band"><svg><use href="#zh"/></svg><svg><use href="#ch"/></svg></div>
-      <div class="emoji">😬</div>
-      <p>Peccato, prossima volta andrà meglio, ora devi pagare <strong>1000 CHF</strong></p>
+      <h2 class="decision">Decisione n. 2026/1204</h2>
+      <p>Constatato il mancato collocamento di tutti i bovini nel recinto previsto, la richiesta di esenzione è respinta. In considerazione dell'esito negativo della prova, l'importo della multa è aumentato a <strong>CHF&nbsp;1'000.–</strong>, da saldare entro 30 giorni.</p>
       <button id="retry">Riprova</button>
     </div>
   </div>
