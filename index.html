@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Halo Virginia – Evita la multa</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #e8f4fd;
+    color: #2b2b2b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  header {
+    text-align: center;
+    padding: 18px 16px 8px;
+    max-width: 720px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 2rem; color: #1f5f2c; }
+  header .sub { margin: 0 0 8px; font-size: 1.1rem; font-weight: 600; }
+  header .rules { margin: 0; font-size: 0.95rem; color: #555; }
+  #status { margin: 8px 0; font-weight: 600; }
+
+  #game {
+    position: relative;
+    width: min(94vw, 720px);
+    height: min(62vh, 440px);
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.15) 0 2px, transparent 3px) 0 0 / 34px 34px,
+      radial-gradient(circle at 70% 60%, rgba(0,0,0,.08) 0 2px, transparent 3px) 0 0 / 27px 27px,
+      linear-gradient(#7ccf5c, #4fa33b);
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    touch-action: none;
+  }
+  .flower {
+    position: absolute; width: 10px; height: 10px; border-radius: 50%;
+    background: #fff6; box-shadow: 0 0 0 3px #ffe06688;
+    pointer-events: none;
+  }
+
+  #basket {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26%;
+    max-width: 170px;
+    aspect-ratio: 1 / 0.8;
+    pointer-events: none;
+  }
+  #basket svg { width: 100%; height: 100%; display: block; }
+  #basket.hover { filter: brightness(1.15) drop-shadow(0 0 10px #fff8); }
+
+  .stone {
+    position: absolute;
+    width: 52px; height: 40px;
+    border-radius: 50% 45% 55% 48% / 55% 50% 50% 45%;
+    background: radial-gradient(circle at 35% 30%, #c9c9c9, #8a8a8a 60%, #5e5e5e);
+    box-shadow: inset -4px -5px 8px rgba(0,0,0,.25), 0 4px 6px rgba(0,0,0,.3);
+    cursor: grab;
+    touch-action: none;
+    transition: left .25s ease, top .25s ease, transform .15s;
+    z-index: 2;
+  }
+  .stone.dragging { cursor: grabbing; transition: none; transform: scale(1.12); z-index: 5; }
+  .stone.in-basket { pointer-events: none; transition: left .2s, top .2s, opacity .3s; }
+  .stone.jump { transition: left .18s cubic-bezier(.2,1.6,.4,1), top .18s cubic-bezier(.2,1.6,.4,1); }
+
+  #overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.55);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 20px;
+    z-index: 50;
+  }
+  #overlay.show { display: flex; }
+  .popup {
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px 24px;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    animation: pop .35s cubic-bezier(.2,1.5,.4,1);
+  }
+  .popup .emoji { font-size: 3rem; }
+  .popup p { font-size: 1.25rem; margin: 10px 0 20px; line-height: 1.4; }
+  .popup strong { color: #c62828; }
+  .popup button {
+    border: 0; border-radius: 999px;
+    background: #1f5f2c; color: #fff;
+    padding: 10px 22px; font-size: 1rem; cursor: pointer;
+  }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Halo Virginia</h1>
+    <p class="sub">Completando questo gioco potrai evitare di pagare la multa!</p>
+    <p class="rules">Trascina tutti i sassi dal prato dentro il cesto. Se li metti tutti nel cesto, la multa è cancellata. Facile, no? 😇</p>
+  </header>
+
+  <div id="status"></div>
+
+  <div id="game">
+    <div id="basket">
+      <svg viewBox="0 0 100 80" aria-label="Cesto">
+        <path d="M18 30 Q50 -8 82 30" fill="none" stroke="#7a4a1c" stroke-width="5" stroke-linecap="round"/>
+        <path d="M6 30 H94 L84 76 H16 Z" fill="#b5772f" stroke="#7a4a1c" stroke-width="3" stroke-linejoin="round"/>
+        <g stroke="#8c5a24" stroke-width="2.2" opacity=".85">
+          <line x1="10" y1="42" x2="90" y2="42"/>
+          <line x1="12" y1="54" x2="88" y2="54"/>
+          <line x1="14" y1="66" x2="86" y2="66"/>
+          <line x1="28" y1="30" x2="31" y2="76"/>
+          <line x1="50" y1="30" x2="50" y2="76"/>
+          <line x1="72" y1="30" x2="69" y2="76"/>
+        </g>
+        <rect x="4" y="26" width="92" height="8" rx="4" fill="#9a6327" stroke="#7a4a1c" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div class="popup">
+      <div class="emoji">😬</div>
+      <p>Peccato, prossima volta andrà meglio, ora devi pagare <strong>1000 CHF</strong></p>
+      <button id="retry">Riprova</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const NUM_STONES = 5;
+  const MAX_TRIES = 3;
+  const game = document.getElementById('game');
+  const basket = document.getElementById('basket');
+  const statusEl = document.getElementById('status');
+  const overlay = document.getElementById('overlay');
+
+  let stones = [];
+  let inBasket = 0;
+  let lastStoneTries = 0;
+  let drag = null;
+
+  // Decorative flowers
+  for (let i = 0; i < 25; i++) {
+    const f = document.createElement('div');
+    f.className = 'flower';
+    f.style.left = Math.random() * 68 + '%';
+    f.style.top = Math.random() * 92 + '%';
+    game.appendChild(f);
+  }
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function meadowSpot(avoid) {
+    // Random spot on the meadow (left ~65% of the field), optionally far from a point
+    const w = game.clientWidth, h = game.clientHeight;
+    let x, y, tries = 0;
+    do {
+      x = rand(10, w * 0.62 - 52);
+      y = rand(10, h - 50);
+      tries++;
+    } while (avoid && Math.hypot(x - avoid.x, y - avoid.y) < Math.min(w, h) * 0.45 && tries < 50);
+    return { x, y };
+  }
+
+  function updateStatus() {
+    const left = NUM_STONES - inBasket;
+    statusEl.textContent = left === 0
+      ? '🎉'
+      : `Sassi rimasti: ${left}`;
+  }
+
+  function isLast(stone) {
+    return !stone.classList.contains('in-basket') && NUM_STONES - inBasket === 1;
+  }
+
+  function overBasket(stone) {
+    const s = stone.getBoundingClientRect();
+    const b = basket.getBoundingClientRect();
+    const cx = s.left + s.width / 2, cy = s.top + s.height / 2;
+    return cx > b.left && cx < b.right && cy > b.top && cy < b.bottom;
+  }
+
+  function dropInBasket(stone) {
+    const g = game.getBoundingClientRect();
+    const b = basket.getBoundingClientRect();
+    stone.classList.add('in-basket');
+    stone.style.left = (b.left - g.left + b.width * 0.18 + Math.random() * b.width * 0.5) + 'px';
+    stone.style.top = (b.top - g.top + b.height * 0.42 + Math.random() * b.height * 0.25) + 'px';
+    stone.style.zIndex = 1;
+    stone.style.opacity = 0.9;
+    inBasket++;
+    updateStatus();
+  }
+
+  function escape(stone) {
+    // The last stone runs away when touched
+    lastStoneTries++;
+    const cur = { x: stone.offsetLeft, y: stone.offsetTop };
+    const p = meadowSpot(cur);
+    stone.classList.add('jump');
+    stone.style.left = p.x + 'px';
+    stone.style.top = p.y + 'px';
+    setTimeout(() => stone.classList.remove('jump'), 200);
+    if (lastStoneTries >= MAX_TRIES) {
+      setTimeout(() => overlay.classList.add('show'), 450);
+    }
+  }
+
+  function onDown(e) {
+    const stone = e.currentTarget;
+    if (stone.classList.contains('in-basket') || overlay.classList.contains('show')) return;
+    e.preventDefault();
+
+    if (isLast(stone)) { escape(stone); return; }
+
+    const g = game.getBoundingClientRect();
+    drag = {
+      stone,
+      dx: e.clientX - g.left - stone.offsetLeft,
+      dy: e.clientY - g.top - stone.offsetTop,
+      id: e.pointerId
+    };
+    stone.classList.add('dragging');
+    stone.setPointerCapture(e.pointerId);
+  }
+
+  function onMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const g = game.getBoundingClientRect();
+    const s = drag.stone;
+    let x = e.clientX - g.left - drag.dx;
+    let y = e.clientY - g.top - drag.dy;
+    x = Math.max(0, Math.min(g.width - s.offsetWidth, x));
+    y = Math.max(0, Math.min(g.height - s.offsetHeight, y));
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    basket.classList.toggle('hover', overBasket(s));
+  }
+
+  function onUp(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const s = drag.stone;
+    s.classList.remove('dragging');
+    basket.classList.remove('hover');
+    if (overBasket(s)) dropInBasket(s);
+    drag = null;
+  }
+
+  function setup() {
+    stones.forEach(s => s.remove());
+    stones = [];
+    inBasket = 0;
+    lastStoneTries = 0;
+    overlay.classList.remove('show');
+
+    const placed = [];
+    for (let i = 0; i < NUM_STONES; i++) {
+      const s = document.createElement('div');
+      s.className = 'stone';
+      let p, t = 0;
+      do { p = meadowSpot(); t++; }
+      while (placed.some(q => Math.hypot(q.x - p.x, q.y - p.y) < 70) && t < 60);
+      placed.push(p);
+      s.style.left = p.x + 'px';
+      s.style.top = p.y + 'px';
+      const scale = rand(0.8, 1.15);
+      s.style.width = 52 * scale + 'px';
+      s.style.height = 40 * scale + 'px';
+      s.addEventListener('pointerdown', onDown);
+      s.addEventListener('pointermove', onMove);
+      s.addEventListener('pointerup', onUp);
+      s.addEventListener('pointercancel', onUp);
+      game.appendChild(s);
+      stones.push(s);
+    }
+    updateStatus();
+  }
+
+  document.getElementById('retry').addEventListener('click', setup);
+  setup();
+})();
+</script>
+</body>
+</html>
