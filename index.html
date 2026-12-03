@@ -99,6 +99,7 @@
     margin: 10px 0 10px;
     font-size: 1.08rem; font-weight: 700;
   }
+  header .intro { margin: 0 0 10px; font-size: .98rem; line-height: 1.45; }
   header .rules {
     margin: 0 auto;
     display: inline-block;
@@ -260,8 +261,9 @@
       <h1>Halo Virginia</h1>
       <svg class="flag ch" aria-label="Bandiera svizzera"><use href="#ch"/></svg>
     </div>
-    <p class="sub">Completando questo gioco potrai evitare di pagare la multa!</p>
-    <p class="rules">Trascina tutte le mucche dal prato dentro il recinto. Se le metti tutte nel recinto, la multa è cancellata. Facile, no? 😇</p>
+    <p class="sub">Procedura di esenzione dalla multa – <span style="white-space:nowrap">Rif. 2026/1204</span></p>
+    <p class="intro">Con la presente le viene offerta la possibilità di ottenere l'annullamento della multa mediante una prova pratica.</p>
+    <p class="rules"><strong>Modalità:</strong> collocare tutti i bovini presenti sul prato all'interno del recinto previsto, trascinandoli uno alla volta. Il completo collocamento comporta l'annullamento della multa.</p>
   </header>
 
   <div id="status"></div>
@@ -344,7 +346,7 @@
     const left = NUM_STONES - inBasket;
     statusEl.textContent = left === 0
       ? '🎉'
-      : `🐄 Mucche rimaste: ${left}`;
+      : `Bovini da collocare: ${left}`;
   }
 
   function isLast(stone) {
