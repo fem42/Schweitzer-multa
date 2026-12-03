@@ -4,45 +4,150 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Halo Virginia – Evita la multa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --red: #d52b1e;
+    --zh-blue: #0f6cbd;
+    --ink: #24312a;
+    --green: #2e7d32;
+  }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; min-height: 100%; }
   body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #e8f4fd;
-    color: #2b2b2b;
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(#9fd3ff 0%, #d6eeff 45%, #f3fbff 100%);
+    background-attachment: fixed;
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding-bottom: 28px;
     -webkit-user-select: none;
     user-select: none;
+    overflow-x: hidden;
   }
+
+  /* Alps in the background */
+  .alps {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    width: 100%; height: 45vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Bunting with flags */
+  .bunting {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 2px;
+    position: relative;
+    height: 44px;
+    overflow: hidden;
+  }
+  .bunting::before {
+    content: ""; position: absolute; left: -5%; right: -5%; top: 4px;
+    height: 2px; background: #8a6a4a; border-radius: 2px;
+  }
+  .bunting svg {
+    width: 26px; height: 26px; margin-top: 5px;
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.2);
+    transform-origin: top center;
+    animation: sway 3s ease-in-out infinite;
+  }
+  .bunting svg:nth-child(even) { animation-delay: -1.5s; }
+  @keyframes sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
   header {
     text-align: center;
-    padding: 18px 16px 8px;
-    max-width: 720px;
+    margin: 6px 12px 10px;
+    padding: 18px 18px 16px;
+    width: min(94vw, 720px);
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(20,60,100,.15);
+    border-top: 6px solid var(--red);
   }
-  header h1 { margin: 0 0 6px; font-size: 2rem; color: #1f5f2c; }
-  header .sub { margin: 0 0 8px; font-size: 1.1rem; font-weight: 600; }
-  header .rules { margin: 0; font-size: 0.95rem; color: #555; }
-  #status { margin: 8px 0; font-weight: 600; }
+  .title-row {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+  }
+  .flag {
+    width: 46px; height: 46px; flex: none;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0,0,0,.25);
+    animation: wave 2.6s ease-in-out infinite;
+  }
+  .flag.zh { animation-delay: -1.3s; }
+  @keyframes wave { 0%,100% { transform: rotate(-4deg) skewY(-2deg); } 50% { transform: rotate(4deg) skewY(2deg); } }
+  header h1 {
+    margin: 0;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    color: var(--red);
+    letter-spacing: .5px;
+    line-height: 1.1;
+  }
+  header .sub {
+    margin: 10px 0 10px;
+    font-size: 1.08rem; font-weight: 700;
+  }
+  header .rules {
+    margin: 0 auto;
+    display: inline-block;
+    font-size: .95rem; color: #3f5148;
+    background: #eef7ea;
+    border: 1px dashed #9cc98f;
+    padding: 8px 14px;
+    border-radius: 14px;
+    line-height: 1.4;
+  }
+  #status {
+    margin: 4px 0 10px;
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    background: #fff;
+    color: var(--green);
+    padding: 6px 16px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(20,60,100,.12);
+  }
+  footer {
+    margin-top: 14px;
+    font-size: .85rem;
+    color: #4b5d55;
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.7);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  footer svg { width: 18px; height: 18px; border-radius: 3px; }
 
   #game {
     position: relative;
     width: min(94vw, 720px);
-    height: min(62vh, 440px);
-    border-radius: 18px;
+    height: min(54vh, 440px);
+    border-radius: 22px;
+    border: 6px solid #fff;
     overflow: hidden;
     background:
       radial-gradient(circle at 20% 30%, rgba(255,255,255,.15) 0 2px, transparent 3px) 0 0 / 34px 34px,
       radial-gradient(circle at 70% 60%, rgba(0,0,0,.08) 0 2px, transparent 3px) 0 0 / 27px 27px,
       linear-gradient(#7ccf5c, #4fa33b);
-    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    box-shadow: 0 14px 34px rgba(20,60,40,.28);
     touch-action: none;
   }
   .flower {
-    position: absolute; width: 10px; height: 10px; border-radius: 50%;
-    background: #fff6; box-shadow: 0 0 0 3px #ffe06688;
+    position: absolute; font-size: 13px; line-height: 1;
+    opacity: .85;
     pointer-events: none;
   }
 
@@ -86,27 +191,69 @@
   #overlay.show { display: flex; }
   .popup {
     background: #fff;
-    border-radius: 18px;
-    padding: 28px 24px;
+    border-radius: 22px;
+    padding: 0 0 24px;
+    overflow: hidden;
     max-width: 380px;
     text-align: center;
     box-shadow: 0 12px 40px rgba(0,0,0,.35);
     animation: pop .35s cubic-bezier(.2,1.5,.4,1);
   }
-  .popup .emoji { font-size: 3rem; }
-  .popup p { font-size: 1.25rem; margin: 10px 0 20px; line-height: 1.4; }
-  .popup strong { color: #c62828; }
+  .popup .band {
+    background: var(--red);
+    padding: 16px 0 12px;
+    display: flex; justify-content: center; gap: 12px;
+  }
+  .popup .band svg { width: 40px; height: 40px; border-radius: 5px; box-shadow: 0 0 0 2px #fff; }
+  .popup .emoji { font-size: 3rem; margin-top: 14px; }
+  .popup p { font-size: 1.25rem; margin: 8px 24px 20px; line-height: 1.4; font-weight: 600; }
+  .popup strong { color: var(--red); font-family: "Fredoka", sans-serif; font-size: 1.5rem; }
   .popup button {
     border: 0; border-radius: 999px;
-    background: #1f5f2c; color: #fff;
-    padding: 10px 22px; font-size: 1rem; cursor: pointer;
+    background: var(--red); color: #fff;
+    font-family: "Fredoka", sans-serif; font-weight: 600;
+    padding: 11px 28px; font-size: 1.05rem; cursor: pointer;
+    box-shadow: 0 6px 14px rgba(213,43,30,.35);
   }
   @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="ch" viewBox="0 0 32 32">
+        <rect width="32" height="32" fill="#d52b1e"/>
+        <rect x="13" y="6" width="6" height="20" fill="#fff"/>
+        <rect x="6" y="13" width="20" height="6" fill="#fff"/>
+      </symbol>
+      <symbol id="zh" viewBox="0 0 32 32">
+        <rect width="32" height="32" fill="#fff"/>
+        <path d="M32 0 V32 H0 Z" fill="#0f6cbd"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <svg class="alps" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 260 L120 170 L210 220 L330 90 L430 200 L520 140 L640 240 L760 110 L880 210 L980 130 L1100 220 L1200 160 V400 H0 Z" fill="#b8cfe0"/>
+    <path d="M330 90 L300 128 L318 122 L332 136 L348 120 L364 130 Z M760 110 L732 146 L750 140 L764 152 L780 138 L792 144 Z M980 130 L956 160 L972 156 L984 166 L998 154 L1010 158 Z" fill="#fff"/>
+    <path d="M0 300 L150 230 L260 290 L400 200 L520 280 L660 210 L800 290 L940 220 L1080 280 L1200 240 V400 H0 Z" fill="#9dc48a"/>
+    <path d="M0 350 Q300 300 600 340 T1200 330 V400 H0 Z" fill="#7cb46a"/>
+  </svg>
+
+  <div class="bunting" aria-hidden="true">
+    <svg><use href="#ch"/></svg><svg><use href="#zh"/></svg><svg><use href="#ch"/></svg><svg><use href="#zh"/></svg>
+    <svg><use href="#ch"/></svg><svg><use href="#zh"/></svg><svg><use href="#ch"/></svg><svg><use href="#zh"/></svg>
+    <svg><use href="#ch"/></svg><svg><use href="#zh"/></svg><svg><use href="#ch"/></svg><svg><use href="#zh"/></svg>
+    <svg><use href="#ch"/></svg><svg><use href="#zh"/></svg><svg><use href="#ch"/></svg><svg><use href="#zh"/></svg>
+    <svg><use href="#ch"/></svg><svg><use href="#zh"/></svg><svg><use href="#ch"/></svg><svg><use href="#zh"/></svg>
+  </div>
+
   <header>
-    <h1>Halo Virginia</h1>
+    <div class="title-row">
+      <svg class="flag zh" aria-label="Bandiera di Zurigo"><use href="#zh"/></svg>
+      <h1>Halo Virginia</h1>
+      <svg class="flag ch" aria-label="Bandiera svizzera"><use href="#ch"/></svg>
+    </div>
     <p class="sub">Completando questo gioco potrai evitare di pagare la multa!</p>
     <p class="rules">Trascina tutte le mucche dal prato dentro il recinto. Se le metti tutte nel recinto, la multa è cancellata. Facile, no? 😇</p>
   </header>
@@ -137,8 +284,11 @@
     </div>
   </div>
 
+  <footer><svg><use href="#zh"/></svg> Grüezi us Züri <svg><use href="#ch"/></svg></footer>
+
   <div id="overlay">
     <div class="popup">
+      <div class="band"><svg><use href="#zh"/></svg><svg><use href="#ch"/></svg></div>
       <div class="emoji">😬</div>
       <p>Peccato, prossima volta andrà meglio, ora devi pagare <strong>1000 CHF</strong></p>
       <button id="retry">Riprova</button>
@@ -163,6 +313,7 @@
   for (let i = 0; i < 25; i++) {
     const f = document.createElement('div');
     f.className = 'flower';
+    f.textContent = ['🌼', '🌸'][i % 2];
     f.style.left = Math.random() * 52 + '%';
     f.style.top = Math.random() * 92 + '%';
     game.appendChild(f);
@@ -186,7 +337,7 @@
     const left = NUM_STONES - inBasket;
     statusEl.textContent = left === 0
       ? '🎉'
-      : `Mucche rimaste: ${left}`;
+      : `🐄 Mucche rimaste: ${left}`;
   }
 
   function isLast(stone) {
